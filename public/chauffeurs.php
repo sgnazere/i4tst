@@ -43,6 +43,12 @@
                     </select>
                 </div>
             </div>
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <label for="adresse" class="form-label">Adresse</label>
+                    <textarea class="form-control" id="adresse" name="adresse" rows="2"></textarea>
+                </div>
+            </div>
             <button type="submit" class="btn btn-primary">Enregistrer</button>
             <button type="button" class="btn btn-secondary" id="cancelBtn" style="display: none;">Annuler</button>
         </form>

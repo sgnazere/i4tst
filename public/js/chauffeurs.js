@@ -114,6 +114,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     document.getElementById('numero_permis').value = chauffeur.numero_permis;
                     document.getElementById('date_embauche').value = chauffeur.date_embauche;
                     document.getElementById('statut').value = chauffeur.statut;
+                    document.getElementById('adresse').value = chauffeur.adresse;
 
                     cancelBtn.style.display = 'inline-block';
                     window.scrollTo(0, 0); // Remonter en haut de la page pour voir le formulaire

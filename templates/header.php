@@ -25,9 +25,6 @@
                 <li class="nav-item">
                     <a class="nav-link" href="vehicules.php">Véhicules</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link" href="courses.php">Courses</a>
-                </li>
                  <li class="nav-item">
                     <a class="nav-link" href="finances.php">Finances</a>
                 </li>

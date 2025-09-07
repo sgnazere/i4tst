@@ -19,13 +19,13 @@ document.addEventListener('DOMContentLoaded', function() {
             if (result.status === 'success' && result.data.length > 0) {
                 result.data.forEach(item => {
                     const montantClass = item.type === 'recette' ? 'text-success' : 'text-danger';
-                    const montantPrefix = item.type === 'recette' ? '+' : '-';
+                    const formattedMontant = parseFloat(item.montant).toLocaleString('fr-FR', { minimumFractionDigits: 2 }) + ' FCFA';
                     const row = `<tr>
                         <td>${item.finance_id}</td>
                         <td>${new Date(item.date_operation).toLocaleDateString('fr-FR')}</td>
                         <td><span class="badge bg-${item.type === 'recette' ? 'success' : 'danger'}">${item.type}</span></td>
                         <td>${item.categorie}</td>
-                        <td class="${montantClass} fw-bold">${montantPrefix} ${parseFloat(item.montant).toFixed(2)} €</td>
+                        <td class="${montantClass} fw-bold">${formattedMontant}</td>
                         <td>${item.description || ''}</td>
                         <td>
                             <button class="btn btn-sm btn-danger delete-btn" data-id="${item.finance_id}">Supprimer</button>

@@ -11,10 +11,11 @@ document.addEventListener('DOMContentLoaded', function() {
                 const data = result.data;
 
                 // Mettre à jour les KPIs
-                document.getElementById('kpi-total-recettes').textContent = `${data.total_recettes.toFixed(2)} €`;
-                document.getElementById('kpi-total-depenses').textContent = `${data.total_depenses.toFixed(2)} €`;
-                document.getElementById('kpi-benefice-net').textContent = `${data.benefice_net.toFixed(2)} €`;
-                document.getElementById('kpi-total-courses').textContent = data.total_courses;
+                const currencyOptions = { style: 'currency', currency: 'XOF' }; // XOF is the code for FCFA
+                document.getElementById('kpi-total-recettes').textContent = data.total_recettes.toLocaleString('fr-FR', currencyOptions);
+                document.getElementById('kpi-total-depenses').textContent = data.total_depenses.toLocaleString('fr-FR', currencyOptions);
+                document.getElementById('kpi-benefice-net').textContent = data.benefice_net.toLocaleString('fr-FR', currencyOptions);
+                document.getElementById('kpi-total-courses').textContent = data.total_courses.toLocaleString('fr-FR');
 
                 // Mettre à jour la couleur de la carte de bénéfice net
                 const beneficeCard = document.getElementById('kpi-benefice-net').closest('.card');

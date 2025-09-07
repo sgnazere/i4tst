@@ -39,7 +39,7 @@ try {
 
             if (isset($data['chauffeur_id']) && !empty($data['chauffeur_id'])) {
                 // Mise à jour
-                $sql = "UPDATE chauffeurs SET nom = :nom, prenom = :prenom, telephone = :telephone, numero_permis = :numero_permis, date_embauche = :date_embauche, statut = :statut WHERE chauffeur_id = :chauffeur_id";
+                $sql = "UPDATE chauffeurs SET nom = :nom, prenom = :prenom, telephone = :telephone, numero_permis = :numero_permis, date_embauche = :date_embauche, statut = :statut, adresse = :adresse WHERE chauffeur_id = :chauffeur_id";
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
                     ':nom' => $data['nom'],
@@ -48,12 +48,13 @@ try {
                     ':numero_permis' => $data['numero_permis'],
                     ':date_embauche' => !empty($data['date_embauche']) ? $data['date_embauche'] : null,
                     ':statut' => $data['statut'] ?? 'actif',
+                    ':adresse' => $data['adresse'] ?? null,
                     ':chauffeur_id' => $data['chauffeur_id']
                 ]);
                 $response = ['status' => 'success', 'message' => 'Chauffeur mis à jour avec succès.'];
             } else {
                 // Insertion
-                $sql = "INSERT INTO chauffeurs (nom, prenom, telephone, numero_permis, date_embauche, statut) VALUES (:nom, :prenom, :telephone, :numero_permis, :date_embauche, :statut)";
+                $sql = "INSERT INTO chauffeurs (nom, prenom, telephone, numero_permis, date_embauche, statut, adresse) VALUES (:nom, :prenom, :telephone, :numero_permis, :date_embauche, :statut, :adresse)";
                 $stmt = $pdo->prepare($sql);
                 $stmt->execute([
                     ':nom' => $data['nom'],
@@ -61,7 +62,8 @@ try {
                     ':telephone' => $data['telephone'] ?? null,
                     ':numero_permis' => $data['numero_permis'],
                     ':date_embauche' => !empty($data['date_embauche']) ? $data['date_embauche'] : null,
-                    ':statut' => $data['statut'] ?? 'actif'
+                    ':statut' => $data['statut'] ?? 'actif',
+                    ':adresse' => $data['adresse'] ?? null
                 ]);
                 $response = ['status' => 'success', 'message' => 'Chauffeur ajouté avec succès.', 'data' => ['id' => $pdo->lastInsertId()]];
             }

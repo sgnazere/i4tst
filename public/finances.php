@@ -23,7 +23,7 @@
                     <input type="text" class="form-control" id="categorie" name="categorie" required placeholder="Ex: Carburant, Entretien, Salaire...">
                 </div>
                  <div class="col-md-4 mb-3">
-                    <label for="montant" class="form-label">Montant (€)</label>
+                    <label for="montant" class="form-label">Montant (FCFA)</label>
                     <input type="number" step="0.01" class="form-control" id="montant" name="montant" required>
                 </div>
             </div>
