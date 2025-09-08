@@ -29,8 +29,8 @@ try {
                 break;
             }
 
-            $sql = "INSERT INTO finances (type, categorie, montant, date_operation, description, chauffeur_id, vehicule_id, course_id)
-                    VALUES (:type, :categorie, :montant, :date_operation, :description, :chauffeur_id, :vehicule_id, :course_id)";
+            $sql = "INSERT INTO finances (type, categorie, montant, date_operation, description, chauffeur_id, vehicule_id)
+                    VALUES (:type, :categorie, :montant, :date_operation, :description, :chauffeur_id, :vehicule_id)";
             $stmt = $pdo->prepare($sql);
             $stmt->execute([
                 ':type' => $data['type'],
@@ -39,8 +39,7 @@ try {
                 ':date_operation' => $data['date_operation'],
                 ':description' => $data['description'] ?? null,
                 ':chauffeur_id' => !empty($data['chauffeur_id']) ? $data['chauffeur_id'] : null,
-                ':vehicule_id' => !empty($data['vehicule_id']) ? $data['vehicule_id'] : null,
-                ':course_id' => !empty($data['course_id']) ? $data['course_id'] : null, // On le gère au cas où, même si le formulaire simple ne l'a pas
+                ':vehicule_id' => !empty($data['vehicule_id']) ? $data['vehicule_id'] : null
             ]);
             $response = ['status' => 'success', 'message' => 'Transaction ajoutée avec succès.'];
             break;
